@@ -1,0 +1,24 @@
+# macOS
+.DS_Store
+
+# Hammerspoon
+*.lua~
+*.swp
+*.swo
+
+# Backup files
+backup/
+*.backup*
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.sublime-*
+
+# Temporary files
+*.tmp
+.claude/
+

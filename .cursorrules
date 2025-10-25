@@ -1,0 +1,115 @@
+# Hammerspoon Stream Deck Integration
+
+## Overview
+This project integrates Hammerspoon with Elgato Stream Deck via an HTTP server. The Stream Deck can trigger Lua scripts by making HTTP requests to the Hammerspoon server running on localhost:8080.
+
+## Project Structure
+- `init.lua` - Main Hammerspoon configuration (loads the HTTP server)
+- `server.lua` - HTTP server that handles Stream Deck requests
+- `chrome.lua` - Example module to open Chrome (add more modules as needed)
+- `stream-deck-get.sh` - Script to read current Stream Deck configuration
+- `stream-deck-set.sh` - Script to add buttons to Stream Deck and restart it
+
+## Stream Deck Configuration Location
+Stream Deck profiles are stored at:
+```
+~/Library/Application Support/com.elgato.StreamDeck/ProfilesV2/2EB4D3AC-B30B-4172-9B9A-43A7AEF1E751.sdProfile/
+```
+
+**IMPORTANT: Always add buttons to the "Lua Server" profile:**
+- Profile UUID: `2EB4D3AC-B30B-4172-9B9A-43A7AEF1E751`
+- Profile Name: `Lua Server`
+- Main page directory: `Profiles/AFM1Q61NQ942J6CF4K7KVC58G8Z/`
+- All scripts should use this profile path
+
+The main profile manifest is at `manifest.json` which contains:
+- Current page UUID
+- List of all pages
+
+Individual pages are in the `Profiles/` subdirectory, each with their own `manifest.json` containing button configurations.
+
+## Adding New Stream Deck Buttons
+
+### Method 1: Using the Helper Script (Recommended)
+```bash
+./stream-deck-set.sh -p 3,1 -t "Chrome" -u "http://localhost:8080/chrome"
+```
+
+### Method 2: Manual Configuration
+1. Create a Lua module in the project (e.g., `myaction.lua`)
+2. Add a route in `server.lua` that requires your module
+3. Edit the Stream Deck profile's `manifest.json` to add a button
+4. Restart Stream Deck application
+
+## Button Configuration Format
+Buttons are defined in JSON with the following structure:
+```json
+{
+  "ActionID": "unique-button-id",
+  "LinkedTitle": true,
+  "Name": "Website",
+  "Settings": {
+    "openInBrowser": true,
+    "path": "http://localhost:8080/your-endpoint"
+  },
+  "State": 0,
+  "States": [{
+    "FontFamily": "",
+    "FontSize": 12,
+    "FontStyle": "",
+    "FontUnderline": false,
+    "OutlineThickness": 2,
+    "ShowTitle": true,
+    "Title": "Button Title",
+    "TitleAlignment": "bottom",
+    "TitleColor": "#ffffff"
+  }],
+  "UUID": "com.elgato.streamdeck.system.website"
+}
+```
+
+## Button Positions
+Positions are in format "row,column" (0-indexed):
+- 0,0 = Top-left
+- 0,1 = Second column, first row
+- 4,2 = Bottom-right (on standard Stream Deck)
+
+## Creating New Actions
+1. Create a new Lua file (e.g., `myaction.lua`):
+```lua
+local M = {}
+
+function M.execute()
+  -- Your action code here
+  os.execute("open -a 'MyApp'")
+end
+
+return M
+```
+
+2. Add route in `server.lua`:
+```lua
+local myaction = require("myaction")
+
+["/myaction"] = function()
+  myaction.execute()
+  return "OK", 200, {}
+end,
+```
+
+3. Add button using `stream-deck-set.lua` or manually edit the config
+
+## Restarting Stream Deck
+To apply configuration changes:
+```bash
+killall "Elgato Stream Deck" 2>/dev/null
+sleep 2
+open -a "Elgato Stream Deck"
+```
+
+## Tips
+- Always backup Stream Deck profiles before manual edits
+- Stream Deck software must be restarted to pick up config changes
+- Hammerspoon server runs on port 8080 by default
+- Check Hammerspoon console for server errors
+
