@@ -1,0 +1,284 @@
+{
+  "version": "1.0",
+  "profile": {
+    "name": "Lua Server",
+    "uuid": "2EB4D3AC-B30B-4172-9B9A-43A7AEF1E751",
+    "main_page_id": "AFM1Q61NQ942J6CF4K7KVC58G8Z"
+  },
+  "pages": {
+    "home": {
+      "id": "AFM1Q61NQ942J6CF4K7KVC58G8Z",
+      "name": "Home",
+      "buttons": [
+        {
+          "position": "0,0",
+          "type": "folder",
+          "title": "🖥\nMonitor",
+          "folder": "monitor_folder"
+        },
+        {
+          "position": "1,0",
+          "type": "action",
+          "title": "🪟\nWindows\nList",
+          "action": "utils.windowsList",
+          "endpoint": "/windows",
+          "script": "open-windows.sh",
+          "description": "Generate list of all open windows"
+        },
+        {
+          "position": "2,0",
+          "type": "action",
+          "title": "🔄\nRestart\nDeck",
+          "action": "system.restartStreamDeck",
+          "endpoint": "/streamdeck/restart",
+          "script": "restart-streamdeck.sh",
+          "description": "Restart Stream Deck software"
+        }
+      ]
+    },
+    "monitor_folder": {
+      "id": "GN2OT7RLW52IW0P0VHATG2CGM4Z",
+      "name": "Monitor Controls",
+      "buttons": [
+        {
+          "position": "0,0",
+          "type": "back",
+          "title": "Back"
+        },
+        {
+          "position": "0,1",
+          "type": "action",
+          "title": "◧\nLeft\nHalf",
+          "action": "screen.leftHalf",
+          "endpoint": "/screen/left-half",
+          "script": "screen-left-half.sh",
+          "description": "Move window to left 50% (full height)"
+        },
+        {
+          "position": "0,2",
+          "type": "action",
+          "title": "◨\nRight\nHalf",
+          "action": "screen.rightHalf",
+          "endpoint": "/screen/right-half",
+          "script": "screen-right-half.sh",
+          "description": "Move window to right 50% (full height)"
+        },
+        {
+          "position": "1,0",
+          "type": "action",
+          "title": "⬆\nTop\nThird",
+          "action": "vertical.top",
+          "endpoint": "/vertical/top",
+          "script": "vertical-top.sh",
+          "description": "Move window to top third (full width)"
+        },
+        {
+          "position": "1,1",
+          "type": "action",
+          "title": "■\nMid\nThird",
+          "action": "vertical.middle",
+          "endpoint": "/vertical/middle",
+          "script": "vertical-middle.sh",
+          "description": "Move window to middle third (full width)"
+        },
+        {
+          "position": "1,2",
+          "type": "action",
+          "title": "⬇\nBot\nThird",
+          "action": "vertical.bottom",
+          "endpoint": "/vertical/bottom",
+          "script": "vertical-bottom.sh",
+          "description": "Move window to bottom third (full width)"
+        },
+        {
+          "position": "2,0",
+          "type": "action",
+          "title": "↖\nTop\nLeft",
+          "action": "grid.topLeft",
+          "endpoint": "/grid/top-left",
+          "script": "grid-top-left.sh",
+          "description": "Move window to top-left section (2×3 grid)"
+        },
+        {
+          "position": "2,1",
+          "type": "action",
+          "title": "←\nMid\nLeft",
+          "action": "grid.middleLeft",
+          "endpoint": "/grid/middle-left",
+          "script": "grid-middle-left.sh",
+          "description": "Move window to middle-left section (2×3 grid)"
+        },
+        {
+          "position": "2,2",
+          "type": "action",
+          "title": "↙\nBot\nLeft",
+          "action": "grid.bottomLeft",
+          "endpoint": "/grid/bottom-left",
+          "script": "grid-bottom-left.sh",
+          "description": "Move window to bottom-left section (2×3 grid)"
+        },
+        {
+          "position": "3,0",
+          "type": "action",
+          "title": "↗\nTop\nRight",
+          "action": "grid.topRight",
+          "endpoint": "/grid/top-right",
+          "script": "grid-top-right.sh",
+          "description": "Move window to top-right section (2×3 grid)"
+        },
+        {
+          "position": "3,1",
+          "type": "action",
+          "title": "→\nMid\nRight",
+          "action": "grid.middleRight",
+          "endpoint": "/grid/middle-right",
+          "script": "grid-middle-right.sh",
+          "description": "Move window to middle-right section (2×3 grid)"
+        },
+        {
+          "position": "3,2",
+          "type": "action",
+          "title": "↘\nBot\nRight",
+          "action": "grid.bottomRight",
+          "endpoint": "/grid/bottom-right",
+          "script": "grid-bottom-right.sh",
+          "description": "Move window to bottom-right section (2×3 grid)"
+        },
+        {
+          "position": "4,0",
+          "type": "action",
+          "title": "⬛\nFull\nScreen",
+          "action": "screen.fullScreen",
+          "endpoint": "/screen/full",
+          "script": "screen-full.sh",
+          "description": "Move window to fill entire monitor"
+        },
+        {
+          "position": "4,1",
+          "type": "action",
+          "title": "⬜\nTop\nHalf",
+          "action": "screen.topHalf",
+          "endpoint": "/screen/top-half",
+          "script": "screen-top-half.sh",
+          "description": "Move window to top 50% (full width)"
+        },
+        {
+          "position": "4,2",
+          "type": "action",
+          "title": "⬛\nBot\nHalf",
+          "action": "screen.bottomHalf",
+          "endpoint": "/screen/bottom-half",
+          "script": "screen-bottom-half.sh",
+          "description": "Move window to bottom 50% (full width)"
+        }
+      ]
+    }
+  },
+  "actions": {
+    "screen": {
+      "module": "modules.actions.screen-halves",
+      "functions": {
+        "fullScreen": {
+          "name": "Full Screen",
+          "tracking_name": "Full Screen"
+        },
+        "topHalf": {
+          "name": "Top Half",
+          "tracking_name": "Top Half"
+        },
+        "bottomHalf": {
+          "name": "Bottom Half",
+          "tracking_name": "Bottom Half"
+        },
+        "leftHalf": {
+          "name": "Left Half",
+          "tracking_name": "Left Half"
+        },
+        "rightHalf": {
+          "name": "Right Half",
+          "tracking_name": "Right Half"
+        }
+      }
+    },
+    "vertical": {
+      "module": "modules.actions.vertical-thirds",
+      "functions": {
+        "top": {
+          "name": "Vertical Top Third",
+          "tracking_name": "Vertical Top Third"
+        },
+        "middle": {
+          "name": "Vertical Middle Third",
+          "tracking_name": "Vertical Middle Third"
+        },
+        "bottom": {
+          "name": "Vertical Bottom Third",
+          "tracking_name": "Vertical Bottom Third"
+        }
+      }
+    },
+    "grid": {
+      "module": "modules.actions.grid-move",
+      "functions": {
+        "topLeft": {
+          "name": "Grid Top-Left",
+          "tracking_name": "Grid Top-Left"
+        },
+        "topRight": {
+          "name": "Grid Top-Right",
+          "tracking_name": "Grid Top-Right"
+        },
+        "middleLeft": {
+          "name": "Grid Middle-Left",
+          "tracking_name": "Grid Middle-Left"
+        },
+        "middleRight": {
+          "name": "Grid Middle-Right",
+          "tracking_name": "Grid Middle-Right"
+        },
+        "bottomLeft": {
+          "name": "Grid Bottom-Left",
+          "tracking_name": "Grid Bottom-Left"
+        },
+        "bottomRight": {
+          "name": "Grid Bottom-Right",
+          "tracking_name": "Grid Bottom-Right"
+        }
+      }
+    },
+    "apps": {
+      "module": "modules.actions",
+      "functions": {
+        "chrome": {
+          "name": "Chrome",
+          "tracking_name": "Chrome",
+          "submodule": "chrome"
+        },
+        "finder": {
+          "name": "Finder",
+          "tracking_name": "Finder",
+          "submodule": "finder"
+        }
+      }
+    },
+    "utils": {
+      "module": "modules.actions.windows",
+      "functions": {
+        "windowsList": {
+          "name": "Windows List",
+          "tracking_name": "Windows List"
+        }
+      }
+    },
+    "system": {
+      "module": "modules.actions.streamdeck-restart",
+      "functions": {
+        "restartStreamDeck": {
+          "name": "Stream Deck Restart",
+          "tracking_name": "Stream Deck Restart"
+        }
+      }
+    }
+  }
+}
+

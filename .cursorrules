@@ -69,10 +69,21 @@ Buttons are defined in JSON with the following structure:
 ```
 
 ## Button Positions
-Positions are in format "row,column" (0-indexed):
-- 0,0 = Top-left
-- 0,1 = Second column, first row
-- 4,2 = Bottom-right (on standard Stream Deck)
+**IMPORTANT:** Stream Deck uses "column,row" format (NOT "row,column")!
+
+Positions are in format "column,row" (0-indexed):
+- `[0,0]` = Top-left (column 0, row 0)
+- `[1,0]` = Second column, first row
+- `[4,2]` = Bottom-right (column 5, row 3 on standard 15-button Stream Deck)
+
+Standard Stream Deck layout (5 columns × 3 rows):
+```
+[0,0] [1,0] [2,0] [3,0] [4,0]  ← Row 0 (top)
+[0,1] [1,1] [2,1] [3,1] [4,1]  ← Row 1 (middle)
+[0,2] [1,2] [2,2] [3,2] [4,2]  ← Row 2 (bottom)
+  ↑     ↑     ↑     ↑     ↑
+Col 0 Col 1 Col 2 Col 3 Col 4
+```
 
 ## Creating New Actions
 1. Create a new Lua file (e.g., `myaction.lua`):

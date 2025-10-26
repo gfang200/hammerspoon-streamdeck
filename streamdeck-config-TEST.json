@@ -1,0 +1,117 @@
+{
+  "version": "1.0",
+  "profile": {
+    "name": "Lua Server",
+    "uuid": "2EB4D3AC-B30B-4172-9B9A-43A7AEF1E751",
+    "main_page_id": "AFM1Q61NQ942J6CF4K7KVC58G8Z"
+  },
+  "pages": {
+    "home": {
+      "id": "AFM1Q61NQ942J6CF4K7KVC58G8Z",
+      "name": "Home",
+      "buttons": [
+        {
+          "position": "0,0",
+          "type": "folder",
+          "title": "🖥\nMonitor",
+          "folder": "monitor_folder"
+        },
+        {
+          "position": "1,0",
+          "type": "action",
+          "title": "🌐\nChrome",
+          "action": "apps.chrome",
+          "endpoint": "/chrome",
+          "script": "open-chrome.sh",
+          "description": "TEST: Open Chrome browser"
+        },
+        {
+          "position": "2,0",
+          "type": "action",
+          "title": "📁\nFinder",
+          "action": "apps.finder",
+          "endpoint": "/finder",
+          "script": "open-finder.sh",
+          "description": "TEST: Open Finder"
+        }
+      ]
+    },
+    "monitor_folder": {
+      "id": "GN2OT7RLW52IW0P0VHATG2CGM4Z",
+      "name": "Monitor Controls",
+      "buttons": [
+        {
+          "position": "0,0",
+          "type": "back",
+          "title": "Back"
+        },
+        {
+          "position": "0,1",
+          "type": "action",
+          "title": "◧\nLeft\nHalf",
+          "action": "screen.leftHalf",
+          "endpoint": "/screen/left-half",
+          "script": "screen-left-half.sh",
+          "description": "Move window to left 50%"
+        },
+        {
+          "position": "1,0",
+          "type": "action",
+          "title": "⬆\nTop\nThird",
+          "action": "vertical.top",
+          "endpoint": "/vertical/top",
+          "script": "vertical-top.sh",
+          "description": "Move window to top third"
+        },
+        {
+          "position": "4,0",
+          "type": "action",
+          "title": "⬛\nFull\nScreen",
+          "action": "screen.fullScreen",
+          "endpoint": "/screen/full",
+          "script": "screen-full.sh",
+          "description": "TEST: Modified - Full screen"
+        }
+      ]
+    }
+  },
+  "actions": {
+    "screen": {
+      "module": "modules.actions.screen-halves",
+      "functions": {
+        "fullScreen": {
+          "name": "Full Screen",
+          "tracking_name": "Full Screen"
+        },
+        "leftHalf": {
+          "name": "Left Half",
+          "tracking_name": "Left Half"
+        }
+      }
+    },
+    "vertical": {
+      "module": "modules.actions.vertical-thirds",
+      "functions": {
+        "top": {
+          "name": "Vertical Top Third",
+          "tracking_name": "Vertical Top Third"
+        }
+      }
+    },
+    "apps": {
+      "module": "modules.actions",
+      "functions": {
+        "chrome": {
+          "name": "Chrome",
+          "tracking_name": "Chrome",
+          "submodule": "chrome"
+        },
+        "finder": {
+          "name": "Finder",
+          "tracking_name": "Finder",
+          "submodule": "finder"
+        }
+      }
+    }
+  }
+}

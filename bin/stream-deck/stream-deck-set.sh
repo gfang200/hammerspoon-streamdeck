@@ -38,15 +38,22 @@ Stream Deck Button Setter
 Usage: ./stream-deck-set.sh [options]
 
 Options:
-  -p, --position    Button position in format "row,col" (e.g., "3,0")
+  -p, --position    Button position in format "col,row" (e.g., "0,2")
+                    IMPORTANT: First number = column (0-4), Second = row (0-2)
+                    Example: "0,0" = top-left, "1,2" = column 2, row 3
   -t, --title       Button title to display
   -u, --url         URL to call when button is pressed
   --profile         Path to profile manifest.json (defaults to main profile)
   -h, --help        Show this help message
 
+Stream Deck Coordinate System:
+  [0,0] [1,0] [2,0] [3,0] [4,0]  ← Row 0 (top)
+  [0,1] [1,1] [2,1] [3,1] [4,1]  ← Row 1 (middle)
+  [0,2] [1,2] [2,2] [3,2] [4,2]  ← Row 2 (bottom)
+
 Examples:
-  ./stream-deck-set.sh -p 3,1 -t "Chrome" -u "http://localhost:8080/chrome"
-  ./stream-deck-set.sh -p 3,2 -t "Slack" -u "http://localhost:8080/slack"
+  ./stream-deck-set.sh -p 0,2 -t "Chrome" -u "http://localhost:8080/chrome"
+  ./stream-deck-set.sh -p 1,2 -t "Slack" -u "http://localhost:8080/slack"
 EOF
             exit 0
             ;;
@@ -71,7 +78,8 @@ fi
 
 # Validate position format
 if ! [[ "$POSITION" =~ ^[0-9]+,[0-9]+$ ]]; then
-    echo "Error: Position must be in format 'row,col' (e.g., '3,0')"
+    echo "Error: Position must be in format 'col,row' (e.g., '0,2')"
+    echo "Note: First number = column (0-4), Second = row (0-2)"
     exit 1
 fi
 
@@ -166,17 +174,30 @@ fi
 # Restart Stream Deck
 echo ""
 echo "Restarting Stream Deck application..."
+echo "NOTE: For folder changes, manual restart may be more reliable."
+echo ""
 
-# Try to quit gracefully first
-osascript -e 'quit app "Elgato Stream Deck"' 2>/dev/null || true
+# Try graceful quit first (like Cmd+Q)
+osascript -e 'tell application "Elgato Stream Deck" to quit' 2>/dev/null && echo "✓ Graceful quit sent" || echo "⚠ Graceful quit failed"
 
-# Wait a moment
-sleep 3
+# Wait for clean exit
+echo "Waiting for Stream Deck to exit..."
+for i in {1..10}; do
+    if ! pgrep -f "Elgato Stream Deck.app" > /dev/null; then
+        echo "✓ Stream Deck exited cleanly"
+        break
+    fi
+    sleep 1
+done
 
-# Force kill any remaining processes
-pkill -9 -f "Stream Deck" 2>/dev/null || true
+# Force kill if still running
+if pgrep -f "Elgato Stream Deck.app" > /dev/null; then
+    echo "⚠ Force killing Stream Deck..."
+    pkill -9 -f "Stream Deck" 2>/dev/null || true
+    sleep 2
+fi
 
-# Wait for full cleanup
+# Wait before restart
 sleep 2
 
 # Start Stream Deck
